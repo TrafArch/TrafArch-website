@@ -2,41 +2,22 @@
   "use strict";
 
   var root = document.documentElement;
-  var themeButton = document.getElementById("theme-toggle");
-  var themeIcon = document.getElementById("theme-icon");
   var themeColor = document.getElementById("meta-theme");
   var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-  var themeKey = "trafarch-theme";
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var t = window.TrafArchI18n.t;
 
-  function savedTheme() {
-    try { return localStorage.getItem(themeKey) || localStorage.getItem("trafarch-apron-theme"); }
-    catch (error) { return null; }
-  }
-
-  function setTheme(theme, persist) {
-    var dark = theme === "dark";
-    root.dataset.theme = theme;
-    themeButton.setAttribute("aria-label", t(dark ? "切换到浅色模式" : "切换到深色模式"));
-    themeIcon.textContent = dark ? "light_mode" : "dark_mode";
+  function setSystemTheme(event) {
+    var dark = event.matches;
+    root.dataset.theme = dark ? "dark" : "light";
     themeColor.content = dark ? "#131A24" : "#F3F7FB";
     document.querySelectorAll(".brand-icon").forEach(function (image) {
       image.src = new URL(dark ? "app-icon-dark.png" : "app-icon.png", image.src).href;
     });
-    if (persist) {
-      try { localStorage.setItem(themeKey, theme); } catch (error) { /* Theme remains usable without storage. */ }
-    }
   }
 
-  setTheme(root.dataset.theme || "light", false);
-  themeButton.addEventListener("click", function () {
-    setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-  });
-  systemTheme.addEventListener("change", function (event) {
-    if (!savedTheme()) setTheme(event.matches ? "dark" : "light", false);
-  });
-  window.addEventListener("trafarch:languagechange", function () { setTheme(root.dataset.theme, false); });
+  setSystemTheme(systemTheme);
+  systemTheme.addEventListener("change", setSystemTheme);
 
   var menuButton = document.getElementById("menu-toggle");
   var menu = document.getElementById("mobile-nav");
@@ -57,7 +38,8 @@
     document.addEventListener("click", function (event) {
       if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
     });
-    window.addEventListener("resize", function () { if (innerWidth > 760) setMenu(false); });
+    var desktopMenu = window.matchMedia(document.querySelector(".home-header") ? "(min-width: 861px)" : "(min-width: 761px)");
+    desktopMenu.addEventListener("change", function (event) { if (event.matches) setMenu(false); });
     window.addEventListener("trafarch:languagechange", function () { setMenu(!menu.hidden); });
   }
 
@@ -272,5 +254,67 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  if (reducedMotion.matches) root.classList.add("reduce-motion");
+  var homeHeader = document.querySelector(".home-header");
+  if (homeHeader) {
+    var layers = Array.from(hero.querySelectorAll("[data-parallax]"));
+    var featureCards = Array.from(document.querySelectorAll("[data-card-parallax]"));
+    var compactMotion = window.matchMedia("(max-width: 860px)");
+    var headerInner = homeHeader.querySelector(".header-inner");
+    var navSlot = homeHeader.querySelector(".desktop-nav-slot");
+    var nav = navSlot.querySelector(".desktop-nav");
+    var heroEnd = 0;
+    var frame = 0;
+
+    function moveLayer(element, offset) {
+      element.classList.toggle("is-parallax-active", offset !== null);
+      if (offset === null) element.style.removeProperty("transform");
+      else element.style.transform = "translate3d(0," + offset + "px,0)";
+    }
+
+    function updateScroll() {
+      frame = 0;
+      var distance = Math.max(0, window.scrollY);
+      var height = window.innerHeight;
+      var mobile = compactMotion.matches;
+      var enabled = !reducedMotion.matches;
+      var heroActive = enabled && distance < heroEnd;
+      var cardTravel = mobile ? 10 : 24;
+      var offsets = featureCards.map(function (card) {
+        var bounds = card.parentElement.getBoundingClientRect();
+        if (!enabled || bounds.bottom < -cardTravel || bounds.top > height + cardTravel) return null;
+        var progress = (bounds.top + bounds.height / 2 - height / 2) / (height / 2);
+        return Math.max(-1, Math.min(1, progress)) * cardTravel;
+      });
+      homeHeader.classList.toggle("is-floating", distance >= 24);
+      layers.forEach(function (layer) {
+        var speed = Number(mobile ? layer.dataset.parallaxMobile : layer.dataset.parallax);
+        // Normal page flow already moves these layers at 1×.
+        moveLayer(layer, heroActive ? distance * (1 - speed) : null);
+      });
+      featureCards.forEach(function (card, index) { moveLayer(card, offsets[index]); });
+    }
+
+    function queueScroll() {
+      if (!frame) frame = requestAnimationFrame(updateScroll);
+    }
+
+    function measureHome() {
+      heroEnd = window.scrollY + hero.getBoundingClientRect().bottom;
+      var bounds = headerInner.getBoundingClientRect();
+      var lane = navSlot.getBoundingClientRect();
+      var centeredLeft = bounds.left + (bounds.width - nav.offsetWidth) / 2;
+      var rightAlignedLeft = lane.right - nav.offsetWidth;
+      var target = Math.min(rightAlignedLeft, Math.max(lane.left, centeredLeft));
+      nav.style.setProperty("--nav-center-offset", (target - rightAlignedLeft) + "px");
+      queueScroll();
+    }
+
+    var homeLayout = new ResizeObserver(measureHome);
+    [hero, headerInner, navSlot, nav].forEach(function (element) { homeLayout.observe(element); });
+    window.addEventListener("resize", measureHome);
+    window.addEventListener("scroll", queueScroll, { passive: true });
+    window.addEventListener("pageshow", measureHome);
+    reducedMotion.addEventListener("change", queueScroll);
+    measureHome();
+  }
 })();

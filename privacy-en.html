@@ -9,15 +9,9 @@
   <link rel="icon" type="image/png" href="assets/app-icon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="assets/fonts/harmonyos-sans/wght.css">
-  <link rel="stylesheet" href="assets/vendor/apron-design/index.css">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try {
-      var theme = localStorage.getItem('trafarch-theme') || localStorage.getItem('trafarch-apron-theme');
-      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch (e) {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   </script>
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
@@ -43,9 +37,6 @@
             <a href="privacy-en.html" lang="en-US" hreflang="en-US" aria-current="true">English (US)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></a>
           </nav>
         </div>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" data-label-light="Switch to light mode" data-label-dark="Switch to dark mode">
-          <span class="icon" id="theme-icon" aria-hidden="true">dark_mode</span>
-        </button>
       </div>
     </div>
   </header>
@@ -184,7 +175,7 @@
   </main>
   <footer class="page-footer wrap">
     <a class="brand" href="./"><img class="brand-icon" src="assets/app-icon.png" alt="" width="28" height="28"><span>TrafArch</span></a>
-    <p>Read your transit cards. Keep every journey.</p>
+    <p>Know your journey. Keep its glow.</p>
     <div class="page-footer-legal">
       <div class="page-footer-meta-top"><nav aria-label="Footer navigation"><a href="privacy-en.html" aria-current="page">Privacy policy</a><a href="eula-en.html">End user license agreement</a><a href="https://qm.qq.com/q/4eJoKq42R2" target="_blank" rel="noopener noreferrer">Feedback group</a></nav><span class="copyright-record">© <span id="year">2026</span> TrafArch</span></div>
       <span class="filing-records"><a class="public-security-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=35018102240249" rel="noreferrer" target="_blank"><img class="public-security-icon" src="assets/public-security-filing.png" alt="" width="14" height="16"><span>闽公网安备35018102240249号</span></a><a class="filing-record" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2026045944号-1</a></span>

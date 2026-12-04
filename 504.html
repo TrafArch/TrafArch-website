@@ -12,12 +12,7 @@
     window.addEventListener('trafarch:languagechange', function () {
       document.querySelector('.skip-link').href = new URL('#main', location.href).href;
     });
-    try {
-      var theme = localStorage.getItem('trafarch-theme') || localStorage.getItem('trafarch-apron-theme');
-      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch (e) {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   </script>
   <link rel="icon" type="image/png" href="assets/app-icon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
@@ -31,7 +26,7 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="page-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="TrafArch 首页"><img class="brand-icon" src="assets/app-icon.png" alt="" width="34" height="34"><span>TrafArch</span></a>
+      <a class="brand" href="index.html" aria-label="TrafArch 首页"><img class="brand-icon" src="assets/app-icon.png" alt="" width="34" height="34"><span>TrafArch 途光</span></a>
       <div class="header-actions">
         <div class="language-switcher">
           <button class="icon-button" id="language-toggle" type="button" aria-label="切换语言" aria-controls="language-menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m4 0c-1 5-4 8-9 10m2-7c1 3 4 5 7 7m0 6 4-10 4 10m-7-3h6"/></svg></button>
@@ -41,7 +36,6 @@
             <a href="?lang=en-US" lang="en-US" hreflang="en-US">English (US)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></a>
           </nav>
         </div>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式"><span class="icon" id="theme-icon" aria-hidden="true">dark_mode</span></button>
       </div>
     </div>
   </header>
@@ -67,8 +61,8 @@
   </main>
 
   <footer class="page-footer wrap">
-    <a class="brand" href="index.html"><img class="brand-icon" src="assets/app-icon.png" alt="" width="28" height="28"><span>TrafArch</span></a>
-    <p>读懂交通卡，留住每次出行</p>
+    <a class="brand" href="index.html"><img class="brand-icon" src="assets/app-icon.png" alt="" width="28" height="28"><span>TrafArch 途光</span></a>
+    <p>归途有数，余程微光</p>
     <div class="page-footer-legal">
       <div class="page-footer-meta-top"><nav aria-label="页脚导航"><a href="privacy.html">隐私政策</a><a href="eula.html">最终用户许可协议</a><a href="https://qm.qq.com/q/4eJoKq42R2" target="_blank" rel="noopener noreferrer">反馈群</a></nav><span class="copyright-record">© <span id="year">2026</span> TrafArch</span></div>
       <span class="filing-records"><a class="public-security-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=35018102240249" rel="noreferrer" target="_blank"><img class="public-security-icon" src="assets/public-security-filing.png" alt="" width="14" height="16"><span>闽公网安备35018102240249号</span></a><a class="filing-record" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2026045944号-1</a></span>

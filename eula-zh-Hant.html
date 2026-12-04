@@ -9,13 +9,9 @@
   <link rel="icon" type="image/png" href="assets/app-icon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="assets/fonts/harmonyos-sans/wght.css">
-  <link rel="stylesheet" href="assets/vendor/apron-design/index.css">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try {
-      var theme = localStorage.getItem('trafarch-theme') || localStorage.getItem('trafarch-apron-theme');
-      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch (e) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   </script>
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
@@ -23,7 +19,7 @@
 <body class="policy-page">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="page-header"><div class="wrap header-inner">
-    <a class="brand" href="./" aria-label="TrafArch 首頁"><img class="brand-icon" src="assets/app-icon.png" alt="" width="36" height="36"><span>TrafArch</span></a>
+    <a class="brand" href="./" aria-label="TrafArch 首頁"><img class="brand-icon" src="assets/app-icon.png" alt="" width="36" height="36"><span>TrafArch 途光</span></a>
     <span class="policy-header-caption">軟體授權</span>
     <div class="header-actions">
       <a class="apron-button apron-button--default apron-button--md policy-home" href="./" aria-label="返回首頁"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg><span>返回首頁</span></a>
@@ -35,12 +31,11 @@
           <a href="eula-en.html" lang="en-US" hreflang="en-US">English (US)<span class="icon" aria-hidden="true">check</span></a>
         </nav>
       </div>
-      <button class="icon-button" id="theme-toggle" type="button" aria-label="切換至深色模式"><span class="icon" id="theme-icon" aria-hidden="true">dark_mode</span></button>
     </div>
   </div></header>
   <main class="policy-main wrap" id="main">
     <div class="policy-topline"><span class="policy-breadcrumb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8z M14 3v5h5 M8 12h8 M8 16h6"/></svg>軟體授權</span></div>
-    <header class="policy-title"><p class="section-label">TrafArch</p><h1>最終使用者授權條款</h1><p class="policy-meta">版本 1.3 · 修訂日期：2026 年 11 月 19 日</p></header>
+    <header class="policy-title"><p class="section-label">TrafArch 途光</p><h1>最終使用者授權條款</h1><p class="policy-meta">版本 1.3 · 修訂日期：2026 年 11 月 19 日</p></header>
     <div class="policy-layout">
       <aside class="policy-sidebar"><details class="policy-toc apron-card" open>
         <summary><span>目錄</span><span class="icon" aria-hidden="true">expand_more</span></summary>
@@ -93,7 +88,7 @@
     </div>
   </main>
   <footer class="page-footer wrap">
-    <a class="brand" href="./"><img class="brand-icon" src="assets/app-icon.png" alt="" width="28" height="28"><span>TrafArch</span></a><p>讀懂交通卡，留住每次出行</p>
+    <a class="brand" href="./"><img class="brand-icon" src="assets/app-icon.png" alt="" width="28" height="28"><span>TrafArch 途光</span></a><p>歸途有數，餘程微光</p>
     <div class="page-footer-legal"><div class="page-footer-meta-top"><nav aria-label="頁尾導覽"><a href="privacy-zh-Hant.html">隱私政策</a><a href="eula-zh-Hant.html" aria-current="page">最終使用者授權條款</a><a href="https://qm.qq.com/q/4eJoKq42R2" target="_blank" rel="noopener noreferrer">意見回饋群組</a></nav><span class="copyright-record">© <span id="year">2026</span> TrafArch</span></div>
       <span class="filing-records"><a class="public-security-record" href="https://beian.mps.gov.cn/#/query/webSearch?code=35018102240249" rel="noreferrer" target="_blank"><img class="public-security-icon" src="assets/public-security-filing.png" alt="" width="14" height="16"><span>闽公网安备35018102240249号</span></a><a class="filing-record" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">闽ICP备2026045944号-1</a></span>
     </div>

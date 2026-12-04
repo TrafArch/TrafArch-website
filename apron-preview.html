@@ -12,12 +12,7 @@
   <link rel="stylesheet" href="assets/vendor/apron-design/index.css">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try {
-      var previewTheme = localStorage.getItem('trafarch-theme') || localStorage.getItem('trafarch-apron-theme');
-      document.documentElement.dataset.theme = previewTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch (e) {
-      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   </script>
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
@@ -66,10 +61,7 @@
             <a href="?lang=en-US" lang="en-US" hreflang="en-US">English (US)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></a>
           </nav>
         </div>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式">
-          <span class="icon" id="theme-icon" aria-hidden="true">dark_mode</span>
-        </button>
-        <a class="apron-button btn--primary apron-button--md header-download" href="https://github.com/TrafArch/TrafArch/releases" target="_blank" rel="noopener noreferrer">下载应用<span class="icon" aria-hidden="true">download</span></a>
+        <a class="apron-button btn--primary apron-button--md header-download" href="download.html">下载应用<span class="icon" aria-hidden="true">download</span></a>
         <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-nav" aria-expanded="false"><span class="icon" id="menu-icon" aria-hidden="true">menu</span></button>
       </div>
     </div>
