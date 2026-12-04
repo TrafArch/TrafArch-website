@@ -10,9 +10,7 @@
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="assets/fonts/harmonyos-sans/wght.css">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  </script>
+  <script src="assets/theme.js"></script>
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -31,6 +29,9 @@
           <a href="eula-en.html" lang="en-US" hreflang="en-US">English (US)<span class="icon" aria-hidden="true">check</span></a>
         </nav>
       </div>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式">
+        <span class="icon" aria-hidden="true">dark_mode</span>
+      </button>
     </div>
   </div></header>
   <main class="policy-main wrap" id="main">

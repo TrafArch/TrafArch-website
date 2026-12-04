@@ -12,8 +12,8 @@
     window.addEventListener('trafarch:languagechange', function () {
       document.querySelector('.skip-link').href = new URL('#main', location.href).href;
     });
-    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   </script>
+  <script src="assets/theme.js"></script>
   <link rel="icon" type="image/png" href="assets/app-icon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="assets/fonts/harmonyos-sans/wght.css">
@@ -36,6 +36,9 @@
             <a href="?lang=en-US" lang="en-US" hreflang="en-US">English (US)<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></a>
           </nav>
         </div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式">
+          <span class="icon" aria-hidden="true">dark_mode</span>
+        </button>
       </div>
     </div>
   </header>

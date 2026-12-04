@@ -2,22 +2,8 @@
   "use strict";
 
   var root = document.documentElement;
-  var themeColor = document.getElementById("meta-theme");
-  var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var t = window.TrafArchI18n.t;
-
-  function setSystemTheme(event) {
-    var dark = event.matches;
-    root.dataset.theme = dark ? "dark" : "light";
-    themeColor.content = dark ? "#131A24" : "#F3F7FB";
-    document.querySelectorAll(".brand-icon").forEach(function (image) {
-      image.src = new URL(dark ? "app-icon-dark.png" : "app-icon.png", image.src).href;
-    });
-  }
-
-  setSystemTheme(systemTheme);
-  systemTheme.addEventListener("change", setSystemTheme);
 
   var menuButton = document.getElementById("menu-toggle");
   var menu = document.getElementById("mobile-nav");

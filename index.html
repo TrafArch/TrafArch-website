@@ -14,9 +14,7 @@
   <link rel="icon" type="image/png" href="assets/app-icon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="assets/fonts/harmonyos-sans/wght.css">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  </script>
+  <script src="assets/theme.js"></script>
   <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -78,6 +76,9 @@
             <a href="?lang=en-US" lang="en-US" hreflang="en-US">English (US)<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></a>
           </nav>
         </div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到深色模式">
+          <span class="icon" aria-hidden="true">dark_mode</span>
+        </button>
         <a class="btn btn--primary btn--sm header-download" href="download.html">下载应用<span class="icon" aria-hidden="true">download</span></a>
         <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-nav" aria-expanded="false"><span class="icon" id="menu-icon" aria-hidden="true">menu</span></button>
       </div>
@@ -96,7 +97,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker">Android 交通卡读取工具</p>
           <h1 id="hero-title"><span>归途有数，</span><span>余程微光</span></h1>
           <p class="hero-description">贴近交通卡，查看可读取的余额与最近行程。把卡里的出行记录，留在自己的手机上。</p>
           <div class="hero-buttons">
@@ -344,7 +344,7 @@
         <div class="pass-main">
           <p class="pass-label">下一段旅程，从这里开始</p>
           <h2 id="download-title">把走过的路，留在途光</h2>
-          <p class="pass-description">Android 交通卡读取工具。实体卡兼容性以实际读取为准。</p>
+          <p class="pass-description">交通卡读取工具。实体卡兼容性以实际读取为准。</p>
           <div class="download-actions">
             <a class="btn btn--primary btn--lg" href="download.html"><span class="icon" aria-hidden="true">download</span>下载应用</a>
             <a class="btn btn--ghost btn--lg" href="https://qm.qq.com/q/4eJoKq42R2" target="_blank" rel="noopener noreferrer">加入 QQ 群<svg class="icon" aria-hidden="true"><use href="#i-north-east"></use></svg></a>
@@ -359,7 +359,6 @@
         <div class="pass-stub">
           <img class="brand-icon" src="assets/app-icon.png" alt="" width="64" height="64">
           <strong>TrafArch 途光</strong>
-          <span class="pass-platform">Android 8.0+</span>
         </div>
       </div>
     </section>
